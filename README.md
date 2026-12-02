@@ -90,6 +90,12 @@ cast call 0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F \
 
 A result greater than zero means the address holds an Agent ID.
 
+## The dApp
+
+Static build, no bundler, in [app/](app/). Connect (EIP-6963, Binance Wallet preferred), read the gate, grant an agent, execute within the cap, revoke, walk the trail. Reads work without a wallet. Same signature token set as the rest of the estate: rareui black surface, teal accent.
+
+Live at https://neith-18b.pages.dev/ (placeholder contract address until the deploy, then one line in [app/config.js](app/config.js)).
+
 ## Status
 
-2 Dec 2026: contract written, 11 tests green, deployer wallet generated and unfunded. Testnet deploy is the next step, blocked only on gas.
+2 Dec 2026: contract written, 11 tests green, source public at https://github.com/llakterian/neith, dApp deployed and live. Deployer generated and unfunded: the testnet and mainnet deploys are blocked only on gas.
