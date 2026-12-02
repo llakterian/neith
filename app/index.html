@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Neith: agent authorization ledger on BNB Chain</title>
+  <meta name="description" content="Neith lets an Agent ID (name.ai) holder authorize specific agent addresses on BNB Chain with scope, cap and expiry, and keeps a hash-chained trail of every decision." />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar glass">
+    <div class="topbar-inner">
+      <div class="brand">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" class="brand-mark">
+          <path d="M4 20 L20 4 M20 20 L4 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <circle cx="4" cy="20" r="1.6" fill="currentColor"/><circle cx="20" cy="20" r="1.6" fill="currentColor"/>
+          <circle cx="20" cy="4" r="1.6" fill="currentColor"/><circle cx="4" cy="4" r="1.6" fill="currentColor"/>
+        </svg>
+        <span class="brand-name">Neith</span>
+        <span class="brand-sub">agent authorization ledger</span>
+      </div>
+      <div class="topbar-right">
+        <span id="chain-badge" class="chain-badge" hidden></span>
+        <button id="connect" class="btn btn-primary">Connect wallet</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero panel glow-card">
+      <h1>Know which agent signed what, and what it was allowed to do.</h1>
+      <p>
+        An Agent ID is the on-chain name of an Agentic Wallet: one per user, non-transferable,
+        claimed inside the Binance App. Neith uses that identity as the root of trust. A holder
+        grants a specific agent the right to act in a scope, up to a cap, until an expiry. The
+        agent executes within the mandate. The holder revokes in one transaction. Every grant and
+        change is hash-chained into a trail that stays verifiable.
+      </p>
+      <div class="hero-links">
+        <a class="btn btn-outline" href="https://github.com/llakterian/neith" rel="noreferrer">Contract source</a>
+        <a class="btn btn-outline" id="agentid-link" rel="noreferrer">Agent ID contract</a>
+      </div>
+    </section>
+
+    <section class="panel" id="identity-panel">
+      <h2>Identity gate</h2>
+      <p class="muted" id="identity-hint">Connect a wallet to check its Agent ID. Reads work without a wallet too, on any address below.</p>
+      <div class="identity-row">
+        <input id="identity-address" class="input mono" spellcheck="false" placeholder="0x…" aria-label="Address to check" />
+        <button id="check-identity" class="btn btn-outline">Check</button>
+      </div>
+      <div id="identity-result" class="identity-result" hidden>
+        <span id="identity-badge" class="badge"></span>
+        <span id="identity-note" class="muted"></span>
+      </div>
+      <p class="muted small">
+        The gate is <code>balanceOf(address) > 0</code> on the SPACE ID Agent ID ERC-721.
+        No Agent ID, no grant. There is no other path in.
+      </p>
+    </section>
+
+    <section class="panel" id="grant-panel" hidden>
+      <h2>Grant an agent</h2>
+      <p class="muted">Sent from your wallet. You confirm it. Nothing moves but the permission.</p>
+      <div class="form-grid">
+        <label class="field">
+          <span>Agent address</span>
+          <input id="grant-agent" class="input mono" spellcheck="false" placeholder="0x… the agent that will act for you" />
+        </label>
+        <label class="field">
+          <span>Scope</span>
+          <div class="scope-row" id="scope-row"></div>
+        </label>
+        <label class="field">
+          <span>Cap (units the agent may execute)</span>
+          <input id="grant-cap" class="input" type="number" min="1" step="1" value="100" />
+        </label>
+        <label class="field">
+          <span>Expiry (days, 0 for none)</span>
+          <input id="grant-expiry" class="input" type="number" min="0" step="1" value="30" />
+        </label>
+      </div>
+      <button id="grant-submit" class="btn btn-primary">Grant authorization</button>
+    </section>
+
+    <section class="panel" id="grants-panel">
+      <div class="panel-head">
+        <h2>Trails</h2>
+        <div class="panel-head-right">
+          <input id="trail-address" class="input mono small-input" spellcheck="false" placeholder="0x… principal address" aria-label="Principal address for the trail" />
+          <button id="trail-load" class="btn btn-outline">Load trail</button>
+        </div>
+      </div>
+      <div id="trail-summary" class="trail-summary muted"></div>
+      <div id="grants-list" class="grants-list"></div>
+    </section>
+  </main>
+
+  <div id="status" class="status-line" role="status" aria-live="polite"></div>
+
+  <footer class="footer">
+    <p>
+      Neith is ownerless: no mint, no pause, no tax, no custody, no upgrade path. Value never moves
+      through the contract. MIT licensed, source verified on BscScan.
+    </p>
+  </footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
